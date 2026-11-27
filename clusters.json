@@ -1,0 +1,1557 @@
+{
+  "clusters": [
+    {
+      "id": 0,
+      "name": "Model Context Protocol & post-turn prose supervision"
+    },
+    {
+      "id": 1,
+      "name": "creative tool use & tool use"
+    },
+    {
+      "id": 2,
+      "name": "Embodied lifelong learning & Automatic curriculum"
+    },
+    {
+      "id": 3,
+      "name": "ReAct & Chain-of-thought prompting"
+    }
+  ],
+  "papers": [
+    {
+      "id": "1909.07528",
+      "title": "Emergent Tool Use From Multi-Agent Autocurricula",
+      "year": 2019,
+      "authors": [
+        "Bowen Baker",
+        "Ingmar Kanitscheider",
+        "Todor Markov"
+      ],
+      "url": "http://arxiv.org/abs/1909.07528v2",
+      "card": {
+        "problem": "Specifying reward functions or collecting demonstrations to supervise single-agent reinforcement learning tasks is time-consuming and costly, while undirected exploration methods scale poorly with environment complexity.",
+        "method": "The authors introduce a multi-agent physics-based environment where agents compete in a game of hide-and-seek, inducing self-supervised autocurricula through multi-agent reinforcement learning.",
+        "result": "The multi-agent autocurriculum drives six distinct emergent phases of strategy and counter-strategy, including sophisticated tool use and coordination.",
+        "limitation": "Performance gains when transferring pretrained hide-and-seek agents to downstream tasks are not drastic, indicating that learned feature representations are entangled and hard to fine-tune.",
+        "key_concepts": [
+          "multi-agent autocurricula",
+          "emergent tool use",
+          "self-play",
+          "hide-and-seek",
+          "reinforcement learning"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Backgammon (Tesauro, 1995)",
+          "Go (Silver et al., 2017)",
+          "Dota (OpenAI, 2018)",
+          "Starcraft (Vinyals et al., 2019)",
+          "MUJOCO physics engine (Todorov et al., 2012)"
+        ],
+        "evidence": {
+          "problem": "However, specifying reward functions or collecting demonstrations in order to supervise these tasks can be time consuming and costly.",
+          "method": "We introduce a new mixed competitive and cooperative physics-based environment in which agents compete in a simple game of hide-and-seek.",
+          "result": "We ﬁnd clear evidence of six emergent phases in agent strategy in our environment, each of which creates a new pressure for the opposing team to adapt; for instance, agents learn to build multi-object shelters using moveable boxes which in turn leads to agents discovering that they can overcome obstacles using ramps.",
+          "limitation": "We ﬁnd that for a number of the tests, agents pretrained in hide-and-seek learn faster or achieve higher ﬁnal performance than agents trained from scratch or pretrained with intrinsic motivation; however, we ﬁnd that the performance differences are not drastic, indicating that much of the skill and feature representations learned in hide-and-seek are entangled and hard to ﬁne-tune."
+        },
+        "verified": {
+          "problem": false,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.335,
+      "must_read_rank": 1
+    },
+    {
+      "id": "2310.13065",
+      "title": "Creative Robot Tool Use with Large Language Models",
+      "year": 2023,
+      "authors": [
+        "Mengdi Xu",
+        "Peide Huang",
+        "Wenhao Yu"
+      ],
+      "url": "http://arxiv.org/abs/2310.13065v1",
+      "card": {
+        "problem": "This paper addresses the challenge of enabling robots to creatively use tools in long-horizon planning tasks involving implicit physical constraints.",
+        "method": "The authors introduce RoboTool, an LLM-based system that uses four modular components—Analyzer, Planner, Calculator, and Coder—to convert natural language instructions into executable robot control code.",
+        "result": "Experiments demonstrate that RoboTool successfully performs tasks unachievable without creative tool use and outperforms baselines by a large margin in terms of success rates.",
+        "limitation": null,
+        "key_concepts": [
+          "creative tool use",
+          "Large Language Models",
+          "Task and Motion Planning",
+          "robotic manipulation"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "GPT-4",
+          "Code-as-Policies",
+          "ProgPrompt",
+          "SayCan",
+          "Task and Motion Planning"
+        ],
+        "evidence": {
+          "problem": "This paper investigates the feasibility of imbuing robots with the ability to creatively use tools in tasks that involve implicit physical constraints and long-term planning.",
+          "method": "Leveraging Large Language Models (LLMs), we develop RoboTool, a system that accepts natural language instructions and outputs executable code for controlling robots in both simulated and real-world environments.",
+          "result": "Simulation and real-world experiments demonstrate that RoboTool solves tasks unachievable without creative tool use and outperforms baselines by a large margin in terms of success rates.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.2566,
+      "must_read_rank": 2
+    },
+    {
+      "id": "2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "year": 2022,
+      "authors": [
+        "Shunyu Yao",
+        "Jeffrey Zhao",
+        "Dian Yu"
+      ],
+      "url": "http://arxiv.org/abs/2210.03629v3",
+      "card": {
+        "problem": "Large language models' capabilities for reasoning and acting have primarily been studied as separate topics, limiting their ability to combine high-level planning with grounded external interaction.",
+        "method": "ReAct prompts large language models to generate interleaved reasoning traces and task-specific actions, enabling synergy between dynamic plan adjustment and external environment interaction.",
+        "result": "ReAct outperforms imitation and reinforcement learning methods on interactive decision-making benchmarks by an absolute success rate of 34% on ALFWorld and 10% on WebShop while using only one or two in-context examples.",
+        "limitation": "ReAct exhibits limitations under the prompting setup due to restricted support of complex reasoning and acting behaviors.",
+        "key_concepts": [
+          "ReAct",
+          "Chain-of-thought prompting",
+          "Interactive decision making",
+          "In-context learning",
+          "Action plan generation"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Chain-of-Thought Prompting",
+          "PaLM",
+          "GPT-3"
+        ],
+        "evidence": {
+          "problem": "While large language models (LLMs) have demonstrated impressive performance across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics.",
+          "method": "In this work, we present ReAct, a general paradigm to combine reasoning and acting with language models for solving diverse language reasoning and decision making tasks (Figure 1).",
+          "result": "Furthermore, on two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples.",
+          "limitation": "We analyze the limitations of ReAct under the prompting setup (i.e. limited support of reasoning and acting behaviors), and perform initial ﬁnetuning experiments showing the potential of ReAct to improve with additional training data."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 3,
+      "cluster_name": "ReAct & Chain-of-thought prompting",
+      "authority_score": 0.2428,
+      "must_read_rank": 3
+    },
+    {
+      "id": "2308.11432",
+      "title": "A Survey on Large Language Model based Autonomous Agents",
+      "year": 2023,
+      "authors": [
+        "Lei Wang",
+        "Chen Ma",
+        "Xueyang Feng"
+      ],
+      "url": "http://arxiv.org/abs/2308.11432v7",
+      "card": {
+        "problem": "Existing research on LLM-based autonomous agents lacked holistic summarization and systematic comparison across their construction, applications, and evaluations.",
+        "method": "The authors present a comprehensive survey and establish a unified framework covering agent architecture design, capability acquisition, applications, and evaluation strategies.",
+        "result": "The survey establishes comprehensive taxonomies for autonomous agents and analyzes the cumulative publication trends from January 2021 to August 2023.",
+        "limitation": "Automated LLM-generation strategies for profiling may lack precise control, leading to inconsistencies or deviations from intended agent characteristics.",
+        "key_concepts": [
+          "LLM-based autonomous agents",
+          "Agent Architecture Design",
+          "Profiling Module",
+          "Memory Module",
+          "Planning Module"
+        ],
+        "paper_type": "survey",
+        "builds_on": [
+          "Generative Agent",
+          "MetaGPT",
+          "ChatDev",
+          "RecAgent",
+          "AutoGPT",
+          "HuggingGPT"
+        ],
+        "evidence": {
+          "problem": "Previously, these models were proposed independently, with limited efforts made to summarize and compare them holistically.",
+          "method": "In this paper, we present a comprehensive survey of these studies, delivering a systematic review of LLM-based autonomous agents from a holistic perspective.",
+          "result": "We present the cumulative number of papers published from January 2021 to August 2023.",
+          "limitation": "However, it may lack precise control over the generated profiles, which can result in inconsistencies or deviations from the intended characteristics."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.2215,
+      "must_read_rank": 4
+    },
+    {
+      "id": "2305.16291",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "year": 2023,
+      "authors": [
+        "Guanzhi Wang",
+        "Yuqi Xie",
+        "Yunfan Jiang"
+      ],
+      "url": "http://arxiv.org/abs/2305.16291v2",
+      "card": {
+        "problem": "Existing LLM-based embodied agents are not lifelong learners capable of progressively acquiring, updating, accumulating, and transferring knowledge over extended time spans.",
+        "method": "VOYAGER combines an automatic curriculum for exploration, an executable code skill library, and an iterative prompting mechanism with environment feedback to enable embodied lifelong learning in Minecraft.",
+        "result": "VOYAGER obtains 3.3× more unique items, travels 2.3× longer distances, and unlocks key tech tree milestones up to 15.3× faster than prior state-of-the-art baselines.",
+        "limitation": null,
+        "key_concepts": [
+          "Embodied lifelong learning",
+          "Automatic curriculum",
+          "Skill library",
+          "Iterative prompting mechanism",
+          "Code as action space"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "GPT-4",
+          "GPT-3.5",
+          "MineDojo",
+          "ReAct",
+          "Reflexion",
+          "AutoGPT",
+          "Chain-of-thought prompting"
+        ],
+        "evidence": {
+          "problem": "However, these agents are not lifelong learners that can progressively acquire, update, accumulate, and transfer knowledge over extended time spans [31, 32].",
+          "method": "VOYAGER consists of three key components: 1) an automatic curriculum that maximizes exploration, 2) an ever-growing skill library of executable code for storing and retrieving complex behaviors, and 3) a new iterative prompting mechanism that incorporates environment feedback, execution errors, and self-verification for program improvement.",
+          "result": "It obtains 3.3× more unique items, travels 2.3× longer distances, and unlocks key tech tree milestones up to 15.3× faster than prior SOTA.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.2181,
+      "must_read_rank": 5
+    },
+    {
+      "id": "2308.08155",
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "year": 2023,
+      "authors": [
+        "Qingyun Wu",
+        "Gagan Bansal",
+        "Jieyu Zhang"
+      ],
+      "url": "http://arxiv.org/abs/2308.08155v2",
+      "card": {
+        "problem": "As LLM tasks expand and grow in complexity, developers face challenges in coordinating multiple agents with diverse capabilities and conversation patterns across various domains.",
+        "method": "The authors present AutoGen, a framework based on customizable conversable agents and conversation programming that unifies complex workflows into multi-agent conversations.",
+        "result": "The results demonstrate that AutoGen achieves outstanding performance on many tasks and enables innovative ways of using LLMs while reducing development effort.",
+        "limitation": null,
+        "key_concepts": [
+          "Conversable agents",
+          "Conversation programming",
+          "Multi-agent conversations"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Yao et al., 2022",
+          "Xi et al., 2023",
+          "Wang et al., 2023b",
+          "Liang et al., 2023",
+          "Du et al., 2023",
+          "Wu et al., 2023",
+          "GPT-4"
+        ],
+        "evidence": {
+          "problem": "Given the expanding tasks that could benefit from LLMs and the growing task complexity, an intuitive approach to scale up the power of agents is to use multiple agents that cooperate.",
+          "method": "AutoGen uses a generic design of agents that can leverage LLMs, human inputs, tools, or a combination of them.",
+          "result": "The results show that AutoGen can help achieve outstanding performance on many tasks, and enable innovative ways of using LLMs, while reducing development effort.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.2103,
+      "must_read_rank": 6
+    },
+    {
+      "id": "2304.03442",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "year": 2023,
+      "authors": [
+        "Joon Sung Park",
+        "Joseph C. O'Brien",
+        "Carrie J. Cai"
+      ],
+      "url": "http://arxiv.org/abs/2304.03442v2",
+      "card": {
+        "problem": "Large language models can simulate human behavior at a single time point, but maintaining long-term coherence across evolving social interactions requires architectures that manage growing memories, higher-level reflections, and cascading social dynamics.",
+        "method": "The authors introduce generative agents powered by an architecture that extends a large language model to record experiences in a natural language memory stream, synthesize memories into higher-level reflections, and dynamically retrieve them to generate plans and reactions.",
+        "result": "Evaluations demonstrated that generative agents populated a sandbox environment of 25 agents and produced believable individual and emergent social behaviors, such as autonomously spreading party invitations and coordinating attendance.",
+        "limitation": "Common agent errors included failing to retrieve relevant memories, fabricating memory embellishments, and inheriting overly formal speech or behavior from the underlying language model.",
+        "key_concepts": [
+          "generative agents",
+          "memory stream",
+          "reflection",
+          "planning",
+          "believable behavior"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "ChatGPT",
+          "The Sims",
+          "SHRDLU",
+          "ELIZA",
+          "GOMS",
+          "Keystroke-Level Model (KLM)"
+        ],
+        "evidence": {
+          "problem": "Despite striking progress in large language models [18] that can simulate human behavior at a single time point [39, 80], fully general agents that ensure long-term coherence would be better suited by architectures that manage constantly-growing memories as new interactions, conflicts, and events arise and fade over time while handling cascading social dynamics that unfold between multiple agents.",
+          "method": "To enable generative agents, we describe an architecture that extends a large language model to store a complete record of the agent’s experiences using natural language, synthesize those memories over time into higher-level reflections, and retrieve them dynamically to plan behavior.",
+          "result": "In an evaluation, these generative agents produce believable individual and emergent social behaviors.",
+          "limitation": "Across the technical and end-to-end evaluation, the most common errors arose when the agent failed to retrieve relevant memories, fabricated embellishments to the agent’s memory, or inherited overly formal speech or behavior from the language model."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.2025,
+      "must_read_rank": 7
+    },
+    {
+      "id": "2206.14998",
+      "title": "Understanding Physical Effects for Effective Tool-use",
+      "year": 2022,
+      "authors": [
+        "Zeyu Zhang",
+        "Ziyuan Jiao",
+        "Weiqi Wang"
+      ],
+      "url": "http://arxiv.org/abs/2206.14998v1",
+      "card": {
+        "problem": "Existing approaches to robot tool-use focus either on low-level motions without task understanding or on high-level concepts with simplified motion patterns, preventing robots from generating effective situational tool-use strategies.",
+        "method": "The authors propose a learning and planning framework that uses Iterative Deepening Symbolic Regression on FEM-based physics simulations to identify key physical properties and generates optimal control trajectories using Virtual Kinematic Chains.",
+        "result": "In simulation, the framework produced effective tool-use strategies drastically different from observed ones across 2 exemplar tasks.",
+        "limitation": null,
+        "key_concepts": [
+          "Tool-use",
+          "Finite Element Method",
+          "Iterative Deepening Symbolic Regression",
+          "Virtual Kinematic Chain",
+          "Optimal Control"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Finite Element Method",
+          "Virtual Kinematic Chain",
+          "articulated body algorithm"
+        ],
+        "evidence": {
+          "problem": "However, existing learning objectives either focus on low-level motions [3, 4] without an explicit understanding of the tasks or on higher-level concepts with simpliﬁed motion patterns [5–7].",
+          "method": "Leveraging a Finite Element Method (FEM)-based simulator that reproduces ﬁne-grained, continuous visual and physical effects given observed tool-use events, the essential physical properties contributing to the effects are identiﬁed through the proposed Iterative Deepening Symbolic Regression (IDSR) algorithm.",
+          "result": "In simulation, we demonstrate that the proposed framework can produce more effective tool-use strategies, drastically different from the observed ones in two exemplar tasks.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.2017,
+      "must_read_rank": 8
+    },
+    {
+      "id": "2302.04761",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "year": 2023,
+      "authors": [
+        "Timo Schick",
+        "Jane Dwivedi-Yu",
+        "Roberto Dessì"
+      ],
+      "url": "http://arxiv.org/abs/2302.04761v1",
+      "card": {
+        "problem": "Existing approaches to enabling tool use in language models typically depend on substantial human annotation or are restricted to task-specific domains.",
+        "method": "Toolformer self-supervises tool use by prompting a language model to sample potential API calls across a text corpus, executing them, filtering for calls that decrease next-token prediction loss, and finetuning the model on the retained calls.",
+        "result": "Built on a 6.7B parameter GPT-J model, Toolformer achieves substantially improved zero-shot performance across multiple tasks, outperforming a much larger GPT-3 model.",
+        "limitation": null,
+        "key_concepts": [
+          "tool use",
+          "API calls",
+          "self-supervised learning",
+          "in-context learning",
+          "zero-shot performance"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "GPT-J",
+          "GPT-3",
+          "Atlas",
+          "BM25"
+        ],
+        "evidence": {
+          "problem": "However, existing approaches either rely on large amounts of human annotations (Komeili et al., 2022; Thoppilan et al., 2022) or limit tool use to task-speciﬁc settings only (e.g., Gao et al., 2022; Parisi et al., 2022), hindering a more widespread adoption of tool use in LMs.",
+          "method": "We introduce Toolformer, a model trained to decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction.",
+          "result": "We conduct experiments on a variety of different downstream tasks, demonstrating that after learning to use tools, Toolformer, which is based on a pretrained GPT-J model (Wang and Komatsuzaki, 2021) with 6.7B parameters, achieves much stronger zero-shot results, clearly outperforming a much larger GPT-3 model (Brown et al., 2020) and several other baselines on various tasks.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.1718,
+      "must_read_rank": 9
+    },
+    {
+      "id": "2609.17985",
+      "title": "RideWay: Benchmarking Efficient Task Completion for Tool-Using Language Agents",
+      "year": 2026,
+      "authors": [
+        "Qingnuan Han",
+        "Boli Fang",
+        "Mingzhi Hou"
+      ],
+      "url": "http://arxiv.org/abs/2609.17985v1",
+      "card": {
+        "problem": "Existing agent evaluators measure overall task success but fail to account for unnecessary user-facing dialogue and redundant tool calls in successful trajectories.",
+        "method": "The authors introduce RideWay, an efficiency-centered ridehailing benchmark, along with Efficiency Utility, a success-gated metric that penalizes excess user-facing turns and tool calls relative to human reference effort floors.",
+        "result": "Efficiency Utility achieves 78.7% overall accuracy on held-out human preferences and 90.6% accuracy on trajectories differing in user-facing turns.",
+        "limitation": "The benchmark's language- and culture-dependent efficiency preferences cannot be assumed to transfer unchanged to other locales.",
+        "key_concepts": [
+          "Efficiency Utility",
+          "interaction efficiency",
+          "reference effort floor",
+          "tool-using language agents",
+          "stateful tool-calling environment"
+        ],
+        "paper_type": "benchmark",
+        "builds_on": [
+          "Success weighted by Path Length",
+          "Bradley-Terry model",
+          "tau-bench",
+          "VitaBench",
+          "T1-Bench"
+        ],
+        "evidence": {
+          "problem": "In interactive service settings, a successful agent can still frustrate users by asking repeated questions, performing redundant searches, or making avoidable revisions.",
+          "method": "We introduce RideWay, an efficiency-centered benchmark for ridehailing agents in a stateful tool-calling environment, together with Efficiency Utility, a success-gated metric that discounts successful trajectories for excess tool calls and user-facing turns relative to task-specific reference effort.",
+          "result": "On task-disjoint held-out preferences, Efficiency Utility achieves 78.7% accuracy overall: 90.6% when trajectories differ in turns, but chance-level accuracy when they differ solely in tool calls — the axis on which human annotators agree least.",
+          "limitation": "Its language- and culture-dependent efficiency preferences should not be assumed to transfer unchanged to other locales."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.1635,
+      "must_read_rank": 10
+    },
+    {
+      "id": "2510.26167",
+      "title": "ToolRM: Towards Agentic Tool-Use Reward Modeling",
+      "year": 2025,
+      "authors": [
+        "Renhao Li",
+        "Jianhong Tu",
+        "Yang Su"
+      ],
+      "url": "http://arxiv.org/abs/2510.26167v2",
+      "card": {
+        "problem": "Progress toward capable agentic AI is limited by the lack of reward models specifically designed for tool-use and function-calling tasks.",
+        "method": "The authors introduce ToolRM alongside a pipeline that uses rule-based scoring and multidimensional sampling to construct pairwise preference datasets for reward modeling.",
+        "result": "Reward models trained on the constructed dataset achieve up to 17.94% higher accuracy in pairwise reward judgments over frontier LLMs and RMs.",
+        "limitation": null,
+        "key_concepts": [
+          "Tool-Use Reward Modeling",
+          "Function Calling",
+          "Pairwise Preference Data",
+          "Rule-based Verification",
+          "Test-Time Critique"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "BFCL",
+          "APIGen",
+          "APIGen-MT",
+          "BUTTON",
+          "ComplexFuncBench",
+          "Hermes-Function-Calling",
+          "ToolAlpaca",
+          "Glaive-Function-Calling"
+        ],
+        "evidence": {
+          "problem": "Yet in the domain of tool learning, the lack of RMs specifically designed for function-calling tasks has limited progress toward more capable agentic AI.",
+          "method": "To build these models, we propose a novel pipeline that constructs high-quality pairwise preference data using rule-based scoring and multidimensional sampling.",
+          "result": "Trained on our constructed data, models from the Qwen3-4B/8B series achieve up to 17.94% higher accuracy, substantially outperforming frontier LLMs and RMs in pairwise reward judgments.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.1455,
+      "must_read_rank": 11
+    },
+    {
+      "id": "2303.11366",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "year": 2023,
+      "authors": [
+        "Noah Shinn",
+        "Federico Cassano",
+        "Edward Berman"
+      ],
+      "url": "http://arxiv.org/abs/2303.11366v4",
+      "card": {
+        "problem": "Traditional reinforcement learning methods for language agents are inefficient because they require extensive training samples and expensive model fine-tuning.",
+        "method": "Reflexion reinforces language agents without updating weights by having agents verbally reflect on task feedback signals and store reflective text in an episodic memory buffer to improve future decisions.",
+        "result": "Reflexion achieves a 91% pass@1 accuracy on the HumanEval coding benchmark, surpassing GPT-4's 80%.",
+        "limitation": "The approach relies on the self-evaluation capabilities of the language model or heuristics and lacks formal guarantees for success.",
+        "key_concepts": [
+          "Verbal Reinforcement Learning",
+          "Self-reflection",
+          "Episodic Memory Buffer",
+          "Language Agents",
+          "Linguistic Feedback"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "ReAct",
+          "Chain of Thought",
+          "Self-Refine",
+          "Toolformer",
+          "CodeRL"
+        ],
+        "evidence": {
+          "problem": "However, it remains challenging for these language agents to quickly and efficiently learn from trial-and-error as traditional reinforcement learning methods require extensive training samples and expensive model fine-tuning.",
+          "method": "We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback.",
+          "result": "For example, Reflexion achieves a 91% pass@1 accuracy on the HumanEval coding benchmark, surpassing the previous state-of-the-art GPT-4 that achieves 80%.",
+          "limitation": "At the same time, it does have the disadvantages of relying on the power of the LLM’s self-evaluation capabilities (or heuristics) and not having a formal guarantee for success."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 3,
+      "cluster_name": "ReAct & Chain-of-thought prompting",
+      "authority_score": 0.1442,
+      "must_read_rank": 12
+    },
+    {
+      "id": "2609.00967",
+      "title": "CoBRA: Learning Tool-Use Boundaries via Counterfactual Margins",
+      "year": 2026,
+      "authors": [
+        "Wenhao Zou",
+        "Xianglong Liu",
+        "Wendong Bi"
+      ],
+      "url": "http://arxiv.org/abs/2609.00967v1",
+      "card": {
+        "problem": "Existing tool-use methods rely on absolute query or generation signals to trigger tool calls, lacking an explicit estimate of the instance-level marginal benefit of using tools.",
+        "method": "CoBRA constructs dual experts from a base model to estimate counterfactual reward margins of tool use, applying clear-margin examples to cold-start SFT and ambiguous examples to MARS-RL.",
+        "result": "Experiments on Qwen3-4B show that CoBRA improves tool-use efficiency and boundary-sensitive answer accuracy while maintaining strong performance on out-of-distribution questions.",
+        "limitation": null,
+        "key_concepts": [
+          "counterfactual margins",
+          "tool-use boundaries",
+          "MARS-RL",
+          "dual-expert construction",
+          "selective retrieval"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "SKR",
+          "IKEA",
+          "Search-R1"
+        ],
+        "evidence": {
+          "problem": "Existing methods typically trigger tools from absolute query or generation signals, such as difficulty, confidence, or final task reward, and therefore lack an explicit estimate of the instance-level marginal benefit of tool use.",
+          "method": "We propose CoBRA, a counterfactual boundary-learning framework for tool-augmented language models.",
+          "result": "Experiments with retrieval as the main tool on Qwen3-4B show that CoBRA improves tool-use efficiency and boundary-sensitive answer accuracy while maintaining strong performance on tool-dependent out-of-distribution questions.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.1326,
+      "must_read_rank": 13
+    },
+    {
+      "id": "2607.05790",
+      "title": "Controlling Tool Use with Heading-Specific Activation Steering",
+      "year": 2026,
+      "authors": [
+        "Yuqi Chen",
+        "Vincent Siu",
+        "Yang Liu"
+      ],
+      "url": "http://arxiv.org/abs/2607.05790v1",
+      "card": {
+        "problem": "Tool-augmented large language models often suffer from tool overuse by unnecessarily invoking external tools when internal reasoning would suffice.",
+        "method": "The authors extract steering vectors at structured heading-anchor positions in reasoning trajectories to apply local activation addition or orthogonalization during inference.",
+        "result": "Activation addition suppresses tool invocation below baseline while hidden-state orthogonalization amplifies tool use across five open-source models and three domains.",
+        "limitation": "The relationship between the geometric irregularity of the extracted vectors and their observed causal effectiveness remains an open question.",
+        "key_concepts": [
+          "activation steering",
+          "tool overuse",
+          "heading-anchors",
+          "non-parametric representation"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Contrastive Activation Addition",
+          "Representation Engineering",
+          "Linear Representation Hypothesis",
+          "SMART benchmark"
+        ],
+        "evidence": {
+          "problem": "Tool-augmented large language models extend their capabilities beyond parametric knowledge through external tools, but tend to invoke them unnecessarily.",
+          "method": "Following contrastive activation addition (Turner et al., 2023; Panickssery et al., 2023), we extract hidden states at structured tool-heading positions in reasoning trajectories to build tool-specific steering vectors, and evaluate their causal and geometric properties across five open-source instruction-tuned models and three domains.",
+          "result": "Applying these vectors via activation addition suppresses tool use substantially below baseline, while orthogonalizing hidden states with respect to them amplifies tool use above it.",
+          "limitation": "The relationship between this geometric irregularity and the observed causal effectiveness remains an open question."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.1314,
+      "must_read_rank": 14
+    },
+    {
+      "id": "2604.06185",
+      "title": "Benchmarking LLM Tool-Use in the Wild",
+      "year": 2026,
+      "authors": [
+        "Peijie Yu",
+        "Wei Liu",
+        "Yifan Yang"
+      ],
+      "url": "http://arxiv.org/abs/2604.06185v1",
+      "card": {
+        "problem": "Existing LLM tool-use benchmarks are overly idealized and fail to reflect the complexities of real-world user interactions.",
+        "method": "The authors introduce WildToolBench, an LLM tool-use benchmark grounded in real-world user behavior patterns comprising 256 scenarios and 1024 tasks.",
+        "result": "Evaluations across 57 LLMs reveal that no model achieves an accuracy exceeding 15%.",
+        "limitation": null,
+        "key_concepts": [
+          "WildToolBench",
+          "LLM tool-use benchmark",
+          "compositional tasks",
+          "implicit intent",
+          "instruction transition"
+        ],
+        "paper_type": "benchmark",
+        "builds_on": [
+          "ToolAlpaca",
+          "ToolBench",
+          "BFCL",
+          "τ-Bench"
+        ],
+        "evidence": {
+          "problem": "However, existing benchmarks (Huang et al., 2024a; Qin et al., 2024; Du et al., 2024; Yao et al., 2024; Ji et al., 2024b) are overly idealized and neglect the complexity of multi-turn, multi-step settings in real-world scenarios.",
+          "method": "To address this, we introduce WildToolBench, an LLM tool-use benchmark grounded in real-world user behavior patterns.",
+          "result": "Comprehensive evaluations of 57 LLMs reveal that no model achieves an accuracy of more than 15%, indicating a substantial gap in the robustness of LLMs’ agentic ability.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.1235,
+      "must_read_rank": 15
+    },
+    {
+      "id": "2305.10601",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "year": 2023,
+      "authors": [
+        "Shunyu Yao",
+        "Dian Yu",
+        "Jeffrey Zhao"
+      ],
+      "url": "http://arxiv.org/abs/2305.10601v2",
+      "card": {
+        "problem": "Language models are restricted by token-level, left-to-right generation during inference, making them fall short on complex tasks requiring strategic lookahead, exploration, or planning.",
+        "method": "The authors introduce Tree of Thoughts (ToT), a framework that enables language models to explore coherent units of text called thoughts as intermediate steps using tree search algorithms and self-evaluation.",
+        "result": "In the Game of 24 benchmark, Tree of Thoughts achieved a 74% success rate compared to just 4% for GPT-4 with standard chain-of-thought prompting.",
+        "limitation": null,
+        "key_concepts": [
+          "Tree of Thoughts",
+          "Chain of Thought",
+          "tree search",
+          "state evaluation",
+          "deliberate reasoning"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Chain-of-Thought prompting",
+          "Self-consistency with CoT",
+          "Input-output prompting"
+        ],
+        "evidence": {
+          "problem": "Language models are increasingly being deployed for general problem solving across a wide range of tasks, but are still confined to token-level, left-to-right decision-making processes during inference.",
+          "method": "To surmount these challenges, we introduce a new framework for language model inference, “Tree of Thoughts” (ToT), which generalizes over the popular “Chain of Thought” approach to prompting language models, and enables exploration over coherent units of text (“thoughts”) that serve as intermediate steps toward problem solving.",
+          "result": "For instance, in Game of 24, while GPT-4 with chain-of-thought prompting only solved 4% of tasks, our method achieved a success rate of 74%.",
+          "limitation": null
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": null
+        }
+      },
+      "cluster_id": 3,
+      "cluster_name": "ReAct & Chain-of-thought prompting",
+      "authority_score": 0.118,
+      "must_read_rank": 16
+    },
+    {
+      "id": "2605.05411",
+      "title": "Creative Robot Tool Use by Counterfactual Reasoning",
+      "year": 2026,
+      "authors": [
+        "M. Tuluhan Akbulut",
+        "Varun Satheesh",
+        "Ahmed Jaafar"
+      ],
+      "url": "http://arxiv.org/abs/2605.05411v1",
+      "card": {
+        "problem": "Creative robot tool use, defined as using tools beyond their intended purpose, remains an open problem because existing methods struggle to generalize or lack physical grounding.",
+        "method": "The proposed framework discovers causal relationships between tool features and task success by conducting simulated experiments with counterfactual objects generated via VLM-guided semantic editing.",
+        "result": "Experiments across three real-world tabletop and mobile manipulation scenarios show that the framework identifies causally relevant features and successfully finds alternative tool substitutes for rigid objects.",
+        "limitation": "Exhaustively listing all semantic features of an object for classification is impractical.",
+        "key_concepts": [
+          "creative tool use",
+          "counterfactual reasoning",
+          "causal feature discovery",
+          "Vision-Language Models",
+          "physics-based simulation"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "ParSEL",
+          "Robotool"
+        ],
+        "evidence": {
+          "problem": "Although recent advances improved robot capability to perform complex, contact-rich tasks [25], creative tool use, which is defined as using tools beyond their intended purpose, is an open problem.",
+          "method": "The proposed framework first discovers the causal relationships between the tool and the task by conducting simulated experiments in a dynamics model.",
+          "result": "Experiments in three real-world tabletop and mobile manipulation scenarios show that the proposed framework identifies causally relevant, human-interpretable features and finds alternative tools to complete tasks for rigid objects.",
+          "limitation": "However, it is impractical to assume that all can be listed or that this exhaustive list can be used for classification."
+        },
+        "verified": {
+          "problem": false,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 1,
+      "cluster_name": "creative tool use & tool use",
+      "authority_score": 0.1173,
+      "must_read_rank": 17
+    },
+    {
+      "id": "2611.27095",
+      "title": "Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents",
+      "year": 2026,
+      "authors": [
+        "Sean Maxwell"
+      ],
+      "url": "http://arxiv.org/abs/2611.27095v1",
+      "card": {
+        "problem": "Language-model agents using the Model Context Protocol face runtime verification gaps including action fabrication, provenance collapse, and syndicated echo amplification.",
+        "method": "The authors present epistemic-guard, an open-source Python library and out-of-process stdio receipt proxy that combines Ed25519 signing, Merkle logs, CPU INT8 encoders, and provenance-gated storage.",
+        "result": "Across 250 frozen-benchmark traces, epistemic-guard achieves 93.2% accuracy at 17.9 ms warm median CPU latency, beating 12B–14B GPU judges by 6.4–6.8 points.",
+        "limitation": "The framework does not defend against host kernel compromise, malicious MCP servers returning false state updates with success flags, or outbound network exfiltration.",
+        "key_concepts": [
+          "Model Context Protocol",
+          "post-turn prose supervision",
+          "provenance-gated memory",
+          "Merkle receipt logs"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Model Context Protocol (MCP)",
+          "Agent Execution Receipt (AER-1)",
+          "Pipelock",
+          "NabaOS",
+          "NeMo Guardrails",
+          "Llama Guard",
+          "Guardrails AI"
+        ],
+        "evidence": {
+          "problem": "Existing MCP firewalls inspect wire calls before execution, while LLM-judge guardrails require multi-gigabyte VRAM without binding prose to receipts.",
+          "method": "We present epistemic-guard (v0.5.2), an open-source Python library and out-of-process stdio MCP receipt proxy (15 modules, 0 MiB GPU VRAM).",
+          "result": "Across N = 250 frozen-benchmark traces, epistemic-guard reaches 93.2% accuracy at 17.9 ms warm median CPU latency (8.62 ms single-clause; 921.8 ms cold-start load), beating 12B–14B GPU judges by 6.4–6.8 points (p = 0.0259, p = 0.0095) at 4.26–4.5× lower latency; on N = 60 live mcp-proxy traces, it catches 96.15% of hazards at 76.67% accuracy (38.24% FPR; +18.34 points over Stage-1-only, p = 0.001) in 9.16 ms p50.",
+          "limitation": "We do not defend against host kernel compromise, malicious MCP servers that return ok=true while lying about internal state, or outbound network exfiltration (where egress proxies such as Pipelock [21] compose upstream)."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 0,
+      "cluster_name": "Model Context Protocol & post-turn prose supervision",
+      "authority_score": 0.1114,
+      "must_read_rank": 18
+    },
+    {
+      "id": "2611.05911",
+      "title": "Autonomous agents for electricity-system planning",
+      "year": 2026,
+      "authors": [
+        "Yoon Pyo Lee",
+        "Samrendra Roy",
+        "Jay Phil Yoo"
+      ],
+      "url": "http://arxiv.org/abs/2611.05911v1",
+      "card": {
+        "problem": "Evaluating energy decisions across regional systems requires repeated investment-and-dispatch optimization, network evaluation, and revision of proposed designs.",
+        "method": "The authors developed an autonomous electricity-planning framework that connects regional investment and annual operation with representative-feeder verification using language-model agents.",
+        "result": "Across all 40 carbon-constrained trajectories, the agents completed the planning cycle and retained a design that passed physical, feeder, and emissions checks.",
+        "limitation": "The enforced carbon budget constrains only direct operational emissions within the model boundary without establishing full compliance with institutional policy frameworks.",
+        "key_concepts": [
+          "Autonomous agents",
+          "Electricity-system planning",
+          "Capacity expansion",
+          "Carbon budgets",
+          "Distribution validation"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "PyPSA",
+          "PyPSA-Earth",
+          "OpenDSS",
+          "PySAM"
+        ],
+        "evidence": {
+          "problem": "Evaluating alternatives across regional systems requires repeated investment-and-dispatch optimization, network evaluation and revision of proposed designs.",
+          "method": "Here we develop and evaluate an autonomous electricity-planning framework that connects regional investment and annual operation with representative-feeder verification.",
+          "result": "Across all forty carbon-constrained trajectories the agents completed the planning cycle and the framework retained a design that passed the implemented system, feeder and emissions checks.",
+          "limitation": "The budget constrains direct operational emissions within the model boundary and does not establish compliance with the full institutional policy or planning framework from which its numerical value was drawn."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.1049,
+      "must_read_rank": 19
+    },
+    {
+      "id": "2302.08759",
+      "title": "Value Engineering for Autonomous Agents",
+      "year": 2023,
+      "authors": [
+        "Nieves Montes",
+        "Nardine Osman",
+        "Carles Sierra"
+      ],
+      "url": "http://arxiv.org/abs/2302.08759v1",
+      "card": {
+        "problem": "Existing machine ethics approaches treat moral values as static labels rather than integral components of reasoning, while ignoring the social context of multi-agent normative environments.",
+        "method": "The authors propose a novel artificial moral agent paradigm based on moral psychology, instilling values as context-dependent fuzzy logic goals connected to normative reasoning.",
+        "result": "This normative reasoning architecture provides autonomous agents with an understanding of the moral implications of norms, fostering value-awareness and enabling norm alignment.",
+        "limitation": "The proposal remains agnostic about the specific value elicitation processes used to extract value-motivated goals.",
+        "key_concepts": [
+          "Value-Aware Agents",
+          "Machine Ethics",
+          "Normative Multi-Agent Systems",
+          "Schwartz's Theory of Basic Human Values",
+          "Fuzzy Logic Goals"
+        ],
+        "paper_type": "method",
+        "builds_on": [
+          "Schwartz's Theory of Basic Human Values (STBHV)"
+        ],
+        "evidence": {
+          "problem": "Previous approaches have treated values as labels associated with some actions or states of the world, rather than as integral components of agent reasoning.",
+          "method": "In this blue sky paper, we propose a new AMA paradigm grounded in moral and social psychology, where values are instilled into agents as context-dependent goals.",
+          "result": "We argue that this type of normative reasoning, where agents are endowed with an understanding of norms’ moral implications, leads to value-awareness in autonomous agents.",
+          "limitation": "For the time being, however, our proposal remains agnostic with respect to the value elicitation process."
+        },
+        "verified": {
+          "problem": true,
+          "method": true,
+          "result": true,
+          "limitation": true
+        }
+      },
+      "cluster_id": 2,
+      "cluster_name": "Embodied lifelong learning & Automatic curriculum",
+      "authority_score": 0.1012,
+      "must_read_rank": 20
+    }
+  ],
+  "edges": [
+    {
+      "source": "2210.03629",
+      "target": "2305.16291",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2308.11432",
+      "target": "2305.16291",
+      "relation": "semantic",
+      "weight": 0.765
+    },
+    {
+      "source": "2304.03442",
+      "target": "2305.16291",
+      "relation": "semantic",
+      "weight": 0.778
+    },
+    {
+      "source": "2303.11366",
+      "target": "2305.16291",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2308.08155",
+      "target": "2305.16291",
+      "relation": "semantic",
+      "weight": 0.789
+    },
+    {
+      "source": "1909.07528",
+      "target": "2305.16291",
+      "relation": "semantic",
+      "weight": 0.752
+    },
+    {
+      "source": "2310.13065",
+      "target": "2305.16291",
+      "relation": "semantic",
+      "weight": 0.767
+    },
+    {
+      "source": "2206.14998",
+      "target": "2302.04761",
+      "relation": "semantic",
+      "weight": 0.724
+    },
+    {
+      "source": "2310.13065",
+      "target": "2302.04761",
+      "relation": "semantic",
+      "weight": 0.76
+    },
+    {
+      "source": "2210.03629",
+      "target": "2305.10601",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2305.16291",
+      "target": "2308.11432",
+      "relation": "semantic",
+      "weight": 0.765
+    },
+    {
+      "source": "2304.03442",
+      "target": "2308.11432",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2308.08155",
+      "target": "2308.11432",
+      "relation": "semantic",
+      "weight": 0.82
+    },
+    {
+      "source": "1909.07528",
+      "target": "2308.11432",
+      "relation": "semantic",
+      "weight": 0.732
+    },
+    {
+      "source": "2310.13065",
+      "target": "2308.11432",
+      "relation": "semantic",
+      "weight": 0.756
+    },
+    {
+      "source": "2210.03629",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.762
+    },
+    {
+      "source": "2305.16291",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.778
+    },
+    {
+      "source": "2308.11432",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.77
+    },
+    {
+      "source": "2303.11366",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.747
+    },
+    {
+      "source": "2308.08155",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.752
+    },
+    {
+      "source": "1909.07528",
+      "target": "2304.03442",
+      "relation": "semantic",
+      "weight": 0.753
+    },
+    {
+      "source": "2210.03629",
+      "target": "2303.11366",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2305.16291",
+      "target": "2303.11366",
+      "relation": "semantic",
+      "weight": 0.739
+    },
+    {
+      "source": "2302.04761",
+      "target": "2303.11366",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2305.10601",
+      "target": "2303.11366",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2304.03442",
+      "target": "2303.11366",
+      "relation": "semantic",
+      "weight": 0.747
+    },
+    {
+      "source": "2305.16291",
+      "target": "2308.08155",
+      "relation": "semantic",
+      "weight": 0.789
+    },
+    {
+      "source": "2308.11432",
+      "target": "2308.08155",
+      "relation": "semantic",
+      "weight": 0.82
+    },
+    {
+      "source": "2304.03442",
+      "target": "2308.08155",
+      "relation": "semantic",
+      "weight": 0.752
+    },
+    {
+      "source": "1909.07528",
+      "target": "2308.08155",
+      "relation": "semantic",
+      "weight": 0.745
+    },
+    {
+      "source": "2310.13065",
+      "target": "2308.08155",
+      "relation": "semantic",
+      "weight": 0.752
+    },
+    {
+      "source": "2210.03629",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.76
+    },
+    {
+      "source": "2305.16291",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.771
+    },
+    {
+      "source": "2302.04761",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.746
+    },
+    {
+      "source": "2308.11432",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.739
+    },
+    {
+      "source": "2304.03442",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.747
+    },
+    {
+      "source": "2308.08155",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.764
+    },
+    {
+      "source": "2604.06185",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.785
+    },
+    {
+      "source": "2510.26167",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.797
+    },
+    {
+      "source": "2607.05790",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.762
+    },
+    {
+      "source": "2310.13065",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.768
+    },
+    {
+      "source": "2609.00967",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.771
+    },
+    {
+      "source": "2611.27095",
+      "target": "2609.17985",
+      "relation": "semantic",
+      "weight": 0.742
+    },
+    {
+      "source": "2302.04761",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.748
+    },
+    {
+      "source": "2308.08155",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.741
+    },
+    {
+      "source": "2609.17985",
+      "target": "2604.06185",
+      "relation": "builds_on",
+      "weight": 1.0
+    },
+    {
+      "source": "2206.14998",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.741
+    },
+    {
+      "source": "2510.26167",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.75
+    },
+    {
+      "source": "2607.05790",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.727
+    },
+    {
+      "source": "2310.13065",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.763
+    },
+    {
+      "source": "2609.00967",
+      "target": "2604.06185",
+      "relation": "semantic",
+      "weight": 0.767
+    },
+    {
+      "source": "2206.14998",
+      "target": "2605.05411",
+      "relation": "semantic",
+      "weight": 0.793
+    },
+    {
+      "source": "2510.26167",
+      "target": "2605.05411",
+      "relation": "semantic",
+      "weight": 0.725
+    },
+    {
+      "source": "2607.05790",
+      "target": "2605.05411",
+      "relation": "semantic",
+      "weight": 0.763
+    },
+    {
+      "source": "2310.13065",
+      "target": "2605.05411",
+      "relation": "semantic",
+      "weight": 0.811
+    },
+    {
+      "source": "2609.00967",
+      "target": "2605.05411",
+      "relation": "semantic",
+      "weight": 0.76
+    },
+    {
+      "source": "1909.07528",
+      "target": "2206.14998",
+      "relation": "semantic",
+      "weight": 0.755
+    },
+    {
+      "source": "2210.03629",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.722
+    },
+    {
+      "source": "2305.16291",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.757
+    },
+    {
+      "source": "2302.04761",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.727
+    },
+    {
+      "source": "2308.11432",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.728
+    },
+    {
+      "source": "2304.03442",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.738
+    },
+    {
+      "source": "2308.08155",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.733
+    },
+    {
+      "source": "1909.07528",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.788
+    },
+    {
+      "source": "2206.14998",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.743
+    },
+    {
+      "source": "2310.13065",
+      "target": "2510.26167",
+      "relation": "semantic",
+      "weight": 0.756
+    },
+    {
+      "source": "2210.03629",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.728
+    },
+    {
+      "source": "2302.04761",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.775
+    },
+    {
+      "source": "2609.17985",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.762
+    },
+    {
+      "source": "2604.06185",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.727
+    },
+    {
+      "source": "2605.05411",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.763
+    },
+    {
+      "source": "2206.14998",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.77
+    },
+    {
+      "source": "2510.26167",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.728
+    },
+    {
+      "source": "2310.13065",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.741
+    },
+    {
+      "source": "2609.00967",
+      "target": "2607.05790",
+      "relation": "semantic",
+      "weight": 0.77
+    },
+    {
+      "source": "2210.03629",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.741
+    },
+    {
+      "source": "2305.16291",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.767
+    },
+    {
+      "source": "2302.04761",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.76
+    },
+    {
+      "source": "2308.11432",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.756
+    },
+    {
+      "source": "2308.08155",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.752
+    },
+    {
+      "source": "1909.07528",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.736
+    },
+    {
+      "source": "2206.14998",
+      "target": "2310.13065",
+      "relation": "semantic",
+      "weight": 0.791
+    },
+    {
+      "source": "2302.04761",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.745
+    },
+    {
+      "source": "2609.17985",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.771
+    },
+    {
+      "source": "2604.06185",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.767
+    },
+    {
+      "source": "2605.05411",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.76
+    },
+    {
+      "source": "1909.07528",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.729
+    },
+    {
+      "source": "2206.14998",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.75
+    },
+    {
+      "source": "2510.26167",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.792
+    },
+    {
+      "source": "2607.05790",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.77
+    },
+    {
+      "source": "2310.13065",
+      "target": "2609.00967",
+      "relation": "semantic",
+      "weight": 0.726
+    },
+    {
+      "source": "2308.11432",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.75
+    },
+    {
+      "source": "2304.03442",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.728
+    },
+    {
+      "source": "2308.08155",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.723
+    },
+    {
+      "source": "1909.07528",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.743
+    },
+    {
+      "source": "2510.26167",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.728
+    },
+    {
+      "source": "2310.13065",
+      "target": "2611.05911",
+      "relation": "semantic",
+      "weight": 0.723
+    },
+    {
+      "source": "2609.17985",
+      "target": "2611.27095",
+      "relation": "semantic",
+      "weight": 0.742
+    }
+  ]
+}
