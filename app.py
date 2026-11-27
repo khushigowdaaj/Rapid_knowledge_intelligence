@@ -5,8 +5,7 @@ import plotly.express as px
 import requests
 import streamlit as st
 from pyvis.network import Network
-
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://rapid-knowledge-intelligence-1.onrender.com"
 TOPIC_PALETTE = ["#5269D8", "#0D9488", "#D97706", "#7C3AED"]
 
 st.set_page_config(
