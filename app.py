@@ -1041,7 +1041,13 @@ def main():
                 with st.spinner("Searching exact PDF page passages and verifying citations..."):
                     resp = requests.post(f"{API_URL}/projects/{rid}/ask", json={"question": q_text}, timeout=60)
                     if resp.status_code != 200:
-                        st.error(resp.json().get("detail", resp.text))
+                        try:
+                          error_data = resp.json()
+                          error_message = error_data.get("detail", resp.text) if isinstance(error_data, dict) else resp.text
+                        except ValueError:
+                          error_message = resp.text[:1000] or "The backend returned an empty response."
+
+                          st.error(f"Research request failed (HTTP {resp.status_code}): {error_message}")
                     else:
                         ans = resp.json()
                         st.markdown('<div class="rki-card"><h4 style="margin-top:0;">Synthesized Answer</h4>', unsafe_allow_html=True)
