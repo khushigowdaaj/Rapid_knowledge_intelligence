@@ -3,7 +3,7 @@ plotly>=5.22.0
 pandas
 requests
 pyvis>=0.3.2
-fastapi
+fastapi==0.128.0
 uvicorn[standard]
 python-multipart>=0.0.9
 networkx>=3.3
