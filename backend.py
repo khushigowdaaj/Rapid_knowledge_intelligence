@@ -22,6 +22,7 @@ from rapidfuzz import fuzz
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 
+
 DB_PATH = "research.db"
 MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3.1-flash-lite"]
 
@@ -1120,3 +1121,11 @@ def get_evaluations(research_id: str):
     rows = conn.execute("SELECT * FROM evaluation_records WHERE research_id = ? ORDER BY id DESC", (research_id,)).fetchall()
     conn.close()
     return {"records": [dict(r) for r in rows]}
+@app.get("/debug/version")
+def debug_version():
+    import fastapi
+    import pydantic
+    return {
+        "fastapi_version": fastapi.__version__,
+        "pydantic_version": pydantic.__version__
+    }
